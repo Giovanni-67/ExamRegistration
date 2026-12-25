@@ -77,11 +77,13 @@ This version uses PostgreSQL for both local development and the future hosted de
 
 ## Tests
 
-With the virtual environment active:
+With the virtual environment active and a separate, disposable PostgreSQL 16+ database named `examreg_test` running locally (never your real application database), set `TEST_DATABASE_URL` with its local credentials and explicit port. Then run the same verification command as CI:
 
 ```powershell
-python -m unittest discover -s tests -v
+python verify.py
 ```
+
+The full command refuses missing or non-local test database URLs rather than silently skipping integration tests. For a quick database-free check only, run `python -m unittest discover -s tests -v` without `TEST_DATABASE_URL`; the integration tests will be explicitly marked skipped.
 
 Configuration tests use generated test keys and temporary files; they never load your private `.env`. Database integration tests run when `TEST_DATABASE_URL` is set in your terminal to a disposable PostgreSQL database. Without it, integration tests are explicitly reported as skipped.
 
